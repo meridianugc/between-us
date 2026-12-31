@@ -20,6 +20,8 @@ create table if not exists moments (
   created_by uuid not null references members(id),
   title_enc text not null,
   created_at timestamptz not null default now(),
+  -- Set when the person who started it first shares their card. Until then their partner can't see it exists.
+  shared_at timestamptz,
   -- Goes up whenever a side changes, so a slow AI reply can't overwrite newer words.
   version int not null default 1,
   bridge_enc text,

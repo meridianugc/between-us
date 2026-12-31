@@ -106,6 +106,11 @@ export async function approveCard(session: Session, id: string, f: Input): Promi
     "update sides set card_enc = $4, approved = true where moment_id = $1 and member_id = $2 and revision = $3 and support is null",
     [m.id, s.me.id, m.me.revision, seal(JSON.stringify(parsed.data))],
   );
+  await sql(
+    `update moments set shared_at = coalesce(shared_at, now()) where id = $1
+       and exists (select 1 from sides where moment_id = $1 and member_id = created_by and approved)`,
+    [m.id],
+  );
   return fresh(s, id);
 }
 

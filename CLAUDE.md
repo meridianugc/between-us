@@ -7,6 +7,7 @@ have shared, each sees what the other meant and needed. It never judges who was 
 
 ## Rules that must not break
 - A person's typed words and private note never reach their partner, on screen or through the AI. `makeBridge` reads approved cards only.
+- A new entry, title included, is invisible to the partner until its author shares their card (`moments.shared_at`).
 - Nobody sees the other's card until both have approved.
 - A `support` flag is shown to its writer only. To the partner it looks like the side isn't finished.
 - Free text is stored with `seal()`. Never log it. AI calls keep `zeroDataRetention` on.

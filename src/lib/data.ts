@@ -90,7 +90,10 @@ function toMoment(s: Session, m: MomentRow, sides: SideRow[]): Moment {
 
 export async function listMoments(s: Session): Promise<Moment[]> {
   const [moments, sides] = await Promise.all([
-    sql<MomentRow>("select * from moments where couple_id = $1 order by created_at desc limit 100", [s.me.couple_id]),
+    sql<MomentRow>("select * from moments where couple_id = $1 and (created_by = $2 or shared_at is not null) order by created_at desc limit 100", [
+      s.me.couple_id,
+      s.me.id,
+    ]),
     sql<SideRow>("select s.* from sides s join moments m on m.id = s.moment_id where m.couple_id = $1", [s.me.couple_id]),
   ]);
   return moments.map((m) => toMoment(s, m, sides));
@@ -101,7 +104,11 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export async function getMoment(s: Session, id: string): Promise<Moment | null> {
   if (!UUID.test(id)) return null;
   const [moments, sides] = await Promise.all([
-    sql<MomentRow>("select * from moments where id = $1 and couple_id = $2", [id, s.me.couple_id]),
+    sql<MomentRow>("select * from moments where id = $1 and couple_id = $2 and (created_by = $3 or shared_at is not null)", [
+      id,
+      s.me.couple_id,
+      s.me.id,
+    ]),
     sql<SideRow>("select * from sides where moment_id = $1", [id]),
   ]);
   return moments[0] ? toMoment(s, moments[0], sides) : null;

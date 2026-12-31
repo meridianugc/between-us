@@ -21,7 +21,7 @@ struct WriteView: View {
             if moment == nil {
                 Field(label: "What should you both call it?", hint: "\(store.partner.name) will see this, so keep it neutral. “Saturday dinner” works.", text: $title)
             }
-            Field(label: "What happened, for you?", hint: "Say it how you’d say it to a friend. How it felt, what you were trying to do, what you wish had happened. \(store.partner.name) won’t see these words.", text: $text, lines: 8...24)
+            Field(label: "What happened, for you?", hint: "Say it how you’d say it to a friend. How it felt, what you were trying to do, what you wish had happened. \(store.partner.name) only sees the card you approve next.", text: $text, lines: 8...24)
             if showSecret {
                 Field(label: "Just for the app", hint: "This helps it understand you. It’s told to leave this off your card, and you check the card before it’s shared.", text: $secret, lines: 3...12)
             } else {

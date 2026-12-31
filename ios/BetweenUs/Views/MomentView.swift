@@ -285,7 +285,7 @@ private struct SupportView: View {
         Text(selfHarm
             ? "Some of what you wrote sounds like you might be thinking about hurting yourself. You deserve a real person right now, more than an app."
             : "Some of what you wrote sounds like you might not feel safe. This app is made for misunderstandings, and it isn’t the right help for that. If you’ve been hurt, threatened or controlled, it isn’t your fault.")
-        Text("\(partner) can’t see what you wrote or this message. To them, it just looks like you haven’t finished.")
+        Text("\(partner) can’t see what you wrote or this message. Nothing tells them you saw it.")
         VStack(alignment: .leading, spacing: 14) {
             if selfHarm {
                 Text("Call or text 988 any time to talk to someone at the Suicide and Crisis Lifeline. It’s free and private.")

@@ -37,6 +37,7 @@ ok(m.step === "reflecting", "words saved first");
 const at = `moments/${m.id}`;
 ok((await a("POST", `${at}/card`)).s === 502 && (await a("GET", at)).b.me.raw.text.includes("SECRETRAW"), "AI failure keeps the words");
 await a("PUT", at, { text: "SECRETRAW I was working late", secret: "SECRETNOTE" });
+ok((await b("GET", at)).s === 404 && (await b("GET", "home")).b.moments.length === 0, "partner can't see it exists before it's shared");
 const [c1, c2] = await Promise.all([a("POST", `${at}/card`), a("POST", `${at}/card`)]);
 ok([c1, c2].some((c) => c.b.step === "review"), "card made with two taps at once");
 const card = (await a("GET", at)).b.me.card;

@@ -47,7 +47,7 @@ struct WelcomeView: View {
                 Text("The app turns yours into a short card. You fix anything that’s off, then share it.")
                 Text("Once you’ve both shared, you each see what the other one meant and needed.")
             }
-            Passage("What stays private", "The app shows \(store.partner.name) your card after you share it, and never what you typed. What you typed is stored scrambled. An AI reads it to write your card, through a provider that agrees not to keep it.")
+            Passage("What stays private", "\(store.partner.name) only sees the card you approve. Your card can borrow a phrase or two of yours, so change anything you’d rather not share. What you typed is stored scrambled. An AI reads it to write your card, through a provider that agrees not to keep it.")
                 .panel()
             ErrorText(message: error)
             Button("I’m \(store.me.name), let me in") {
