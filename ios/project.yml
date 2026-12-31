@@ -1,0 +1,57 @@
+name: BetweenUs
+options:
+  bundleIdPrefix: com.meridianugc
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: H8R2FJ8W2N
+targets:
+  BetweenUs:
+    type: application
+    platform: iOS
+    sources:
+      - path: BetweenUs
+    info:
+      path: build/Info.plist
+      properties:
+        CFBundleDisplayName: Between Us
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.lifestyle
+        CFBundleURLTypes:
+          - CFBundleURLName: com.meridianugc.betweenus
+            CFBundleURLSchemes: [betweenus]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.meridianugc.betweenus
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  BetweenUsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: BetweenUs
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.meridianugc.betweenus.uitests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  BetweenUs:
+    build:
+      targets:
+        BetweenUs: all
+        BetweenUsUITests: [test]
+    test:
+      targets: [BetweenUsUITests]
