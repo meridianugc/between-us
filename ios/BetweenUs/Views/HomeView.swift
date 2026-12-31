@@ -72,9 +72,10 @@ private struct MomentRow: View {
             Pair(moment: moment, slot: slot, size: 26)
             VStack(alignment: .leading, spacing: 2) {
                 Text(moment.title).font(.headline)
-                Text("\(Text(moment.status).fontWeight(moment.yourTurn ? .semibold : .regular).foregroundStyle(moment.yourTurn ? Color.ink : Color.soft)) · \(moment.day)")
-                    .font(.subheadline)
-                    .foregroundStyle(Color.soft)
+                Text(moment.status)
+                    .font(.subheadline.weight(moment.yourTurn ? .semibold : .regular))
+                    .foregroundStyle(moment.yourTurn ? Color.ink : Color.soft)
+                Text(moment.day).font(.footnote).foregroundStyle(Color.soft)
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Color.soft).accessibilityHidden(true)

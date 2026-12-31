@@ -5,7 +5,9 @@ import { bridgeSchema, reflectionSchema, type Bridge, type Card } from "./schema
 import { sql } from "./db";
 import type { Raw } from "./data";
 
-const MODEL = process.env.AI_MODEL ?? "anthropic/claude-opus-5.6";
+// Both must be served with zero data retention: https://ai-gateway.vercel.sh/v1/models/endpoints?has_zdr=true
+const MODEL = process.env.AI_MODEL ?? "anthropic/claude-opus-5.5";
+const BACKUP = "anthropic/claude-sonnet-5.6";
 const DAILY_LIMIT = 60;
 
 /** Keeps a bug or a leaked link from running up the bill. */
@@ -23,7 +25,7 @@ const options = {
   maxOutputTokens: 6000,
   maxRetries: 1,
   // Only use AI providers that agree not to keep what's sent to them.
-  providerOptions: { gateway: { zeroDataRetention: true } },
+  providerOptions: { gateway: { zeroDataRetention: true, models: [BACKUP] } },
 };
 
 export async function reflect(coupleId: string, writer: string, partner: string, title: string, raw: Raw) {
