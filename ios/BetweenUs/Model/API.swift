@@ -18,7 +18,7 @@ struct API {
         #if DEBUG
         if let s = ProcessInfo.processInfo.environment["BETWEENUS_URL"], let url = URL(string: s) { return url }
         #endif
-        return URL(string: "https://between-us.vercel.app")!
+        return URL(string: "https://between-us-psi-seven.vercel.app")!
     }()
 
     var token: String
